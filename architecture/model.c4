@@ -1,7 +1,7 @@
 // Starter spec, read from the code and traces by portal (no AI).
 // It says what exists. Add what the code can't: domains, your names,
 // rules, and what you plan to build.
-// Conventions: https://portal.haris-d21.workers.dev/skills/portal-architecture/SKILL.md
+// Conventions: https://getportal.build/skills/portal-architecture/SKILL.md
 model {
   system = domain 'wild-workouts-go-ddd-example' {
     service = service 'service' {  // terraform/service/service.tf:14
