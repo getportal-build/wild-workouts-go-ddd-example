@@ -4,7 +4,7 @@
 // Conventions: https://portal.haris-d21.workers.dev/skills/portal-architecture/SKILL.md
 model {
   system = domain 'wild-workouts-go-ddd-example' {
-    service = service 'service' {  // terraform/service/service.tf:18
+    service = service 'service' {  // terraform/service/service.tf:14
       technology 'Cloud Run'
       metadata {
         resource 'service'
@@ -54,7 +54,7 @@ model {
       }
     }
     firestore = datastore 'firestore' {  // docker-compose.yml:113
-      technology 'built from a Dockerfile'
+      technology 'built from a Dockerfile, or Firestore'
       metadata {
         resource 'firestore'
       }
@@ -76,12 +76,6 @@ model {
         metadata {
           code 'internal/common/**'
         }
-      }
-    }
-    Firestore = datastore 'Firestore' {  // internal/trainer/go.mod:6
-      technology 'Firestore'
-      metadata {
-        resource 'Firestore'
       }
     }
     trainings = service 'trainings' {  // internal/trainings/go.mod:1
@@ -120,10 +114,10 @@ model {
   mysql -> firestore  // reads or writes? say which: -[reads]-> or -[writes]->
   mysql -[request]-> trainer_grpc  // env.TRAINER_GRPC_ADDR
   mysql -[request]-> users_grpc  // env.USERS_GRPC_ADDR
-  trainer -> Firestore  // reads or writes? say which: -[reads]-> or -[writes]->
+  trainer -> firestore  // reads or writes? say which: -[reads]-> or -[writes]->
   trainer -> mysql  // reads or writes? say which: -[reads]-> or -[writes]->
-  trainings -> Firestore  // reads or writes? say which: -[reads]-> or -[writes]->
-  users -> Firestore  // reads or writes? say which: -[reads]-> or -[writes]->
+  trainings -> firestore  // reads or writes? say which: -[reads]-> or -[writes]->
+  users -> firestore  // reads or writes? say which: -[reads]-> or -[writes]->
   common -[request]-> trainer_grpc  // env.TRAINER_GRPC_ADDR
   common -[request]-> users_grpc  // env.USERS_GRPC_ADDR
 }
