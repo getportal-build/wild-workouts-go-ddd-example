@@ -13,6 +13,7 @@ model {
     web = service 'web' {  // docker-compose.yml:3
       technology 'JavaScript'
       metadata {
+        never_calls 'firestore, mysql' // from the project's docs (portal #468)
         code 'web/**'
         otel_service 'web'
         resource 'web'
@@ -62,6 +63,7 @@ model {
     mysql = datastore 'mysql' {  // docker-compose.yml:132
       technology 'mariadb:10'
       metadata {
+        only_writes_from 'trainer' // from the project's docs (portal #468)
         resource 'mysql'
       }
     }
